@@ -342,6 +342,9 @@ table.rec td.now{color:var(--blue-d)}
 .fsbtn{right:70px;font-size:24px}
 #volBox{right:130px}
 .vis img.numpic{width:min(170px,22vh);height:min(170px,22vh)}
+.vis .en.zh{font-size:min(72px,10vh);font-family:"Noto Sans TC","Noto Sans SC",sans-serif;white-space:nowrap}
+.opt .txt.word.fit{font-size:min(60px,calc(36vw / var(--n)))}
+@media (orientation:landscape){.opt .txt.word.fit{font-size:min(60px,calc(min(18vw,212px) / var(--n)))}}
 </style>
 </head>
 <body>
@@ -483,7 +486,7 @@ table.rec td.now{color:var(--blue-d)}
 <div id="volBox"><button class="vb" data-v="0">🔇 0%</button><button class="vb" data-v="3">3%</button><button class="vb" data-v="5">5%</button><button class="vb" data-v="10">10%</button></div>
 
 <script>window.API_URL="https://script.google.com/macros/s/AKfycbxVDgAXj_zziPOcn5jrwMWP__LBwqI2ya7ZEIVOxAkBKo_ae8-rr_vsZ6S0ohC_ymZSRw/exec";
-(function(){var s=(new URLSearchParams(location.search).get('set')||'O4').toUpperCase();if(["B1L2-O1", "B1L2-O2", "B1L2-O3", "B1L2-O4", "B1L2-O5", "B1L2-O6", "B1L3-O1", "B1L3-O2", "B1L3-O3", "B1L3-O4", "B1L3-O5", "O1", "O2", "O3", "O4", "O5", "O6", "B7L1-O1", "B7L1-O2", "B7L1-O3", "B7L1-O4", "B7L2-O1", "B7L2-O2", "B7L2-O3", "B7L3-O1", "B7L3-O2", "B7L3-O3","B7L4-O1","B7L4-O2","B7L4-O3","B7L5-O1","B7L5-O2","B7L5-O3","B7L6-O1","B7L6-O2","B7L6-O3", "B7L7-O1", "B7L7-O2", "B7L7-O3", "B7L8-O1", "B7L8-O2", "B7L8-O3"].indexOf(s)<0)s='O4';
+(function(){var s=(new URLSearchParams(location.search).get('set')||'O4').toUpperCase();if(["B1L2-O1", "B1L2-O2", "B1L2-O3", "B1L2-O4", "B1L2-O5", "B1L2-O6", "B1L3-O1", "B1L3-O2", "B1L3-O3", "B1L3-O4", "B1L3-O5", "O1", "O2", "O3", "O4", "O5", "O6", "B2L1-O1", "B2L1-O2", "B7L1-O1", "B7L1-O2", "B7L1-O3", "B7L1-O4", "B7L2-O1", "B7L2-O2", "B7L2-O3", "B7L3-O1", "B7L3-O2", "B7L3-O3","B7L4-O1","B7L4-O2","B7L4-O3","B7L5-O1","B7L5-O2","B7L5-O3","B7L6-O1","B7L6-O2","B7L6-O3", "B7L7-O1", "B7L7-O2", "B7L7-O3", "B7L8-O1", "B7L8-O2", "B7L8-O3"].indexOf(s)<0)s='O4';
 document.write('<script src="sets/'+s+'.js?v=202611150101"><\/script>');})();</script>
 <script src="assets.js?v=202611150101"></script>
 <script>(function(){var G=[{"months": [], "file": "avatars_default.js"}],q=parseInt(new URLSearchParams(location.search).get('month')||'',10),mo=(q>=1&&q<=12)?q:new Date().getMonth()+1,f=null;
@@ -837,6 +840,16 @@ function next(){
     var others=shuffle(SET.items.filter(function(x){return x!==current})).slice(0,3);
     opts=shuffle(others.map(function(o){return {img:o.img,text:o.text,label:o.label,correct:false}}).concat([{img:current.img,text:current.text,label:current.label,correct:true}]));
     if(current.en){var en=document.createElement('div');en.className='en';en.textContent=current.en;vis.appendChild(en);vis.classList.add('on');}
+    else if(SET.mix&&current.img&&current.label){ // 混合題型：看中文選圖 / 看圖選中文（每題都發音）
+      if(Math.random()<.5){
+        var zh=document.createElement('div');zh.className='en zh';zh.textContent=labelText(current);vis.appendChild(zh);
+        opts=opts.map(function(o){return {img:o.img,correct:o.correct}});
+      }else{
+        var bp=pic(current.img);bp.className='numpic';vis.appendChild(bp);
+        opts=opts.map(function(o){return {label:o.label,correct:o.correct}});
+      }
+      vis.classList.add('on');
+    }
   }
   var box=$('opts');box.innerHTML='';
   opts.forEach(function(o){var d=document.createElement('div');d.className='opt';d.appendChild(face(o));d.onclick=function(){answer(o,d)};box.appendChild(d)});
@@ -855,7 +868,8 @@ function face(o){
     var lt=labelText(o);if(!lt)return im;
     var w=document.createElement('div');w.className='pic';w.appendChild(im);
     var l=document.createElement('div');l.className='lbl';l.textContent=lt;w.appendChild(l);return w}
-  var t=document.createElement('div');t.className='txt';if(!o.text&&o.label)t.className='txt word';t.textContent=o.text||labelText(o);return t;
+  var t=document.createElement('div');t.className='txt';if(!o.text&&o.label)t.className='txt word';t.textContent=o.text||labelText(o);
+  if(!o.text&&o.label&&SET.mix){t.className+=' fit';t.style.setProperty('--n',Math.max(2,t.textContent.length))}return t;
 }
 function play(){
   try{voice.pause();cash.pause();voice.src=current.audio;voice.currentTime=0}catch(e){}
