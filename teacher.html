@@ -2356,7 +2356,12 @@ function opts(el,list){el.innerHTML='';list.forEach(function(x){var o=document.c
 function shortName(k){var t=TITLES[k]||k,i=t.indexOf('·');return i>=0?t.slice(i+1).trim():t}
 opts(bookSel,BOOKS.map(function(b,i){return [i,b.name]}));
 function fillLessons(){opts(lesSel,BOOKS[bookSel.value].lessons.map(function(l,i){return [i,l.name]}))}
-function fillSets(){opts(sel,BOOKS[bookSel.value].lessons[lesSel.value].sets.map(function(k){return [k,shortName(k)]}))}
+function fillSets(){ // 練習分組：詞語、形近字…（標題「·」後面的名稱決定組別；之後每冊每課都照這樣自動分組）
+  var ks=BOOKS[bookSel.value].lessons[lesSel.value].sets,G=[],by={};
+  ks.forEach(function(k){var n=shortName(k),g=/形近字/.test(n)?'形近字':(/詞語/.test(n)?'詞語':'其他練習');if(!by[g]){by[g]=[];G.push(g)}by[g].push([k,n])});
+  if(G.length<2){opts(sel,ks.map(function(k){return [k,shortName(k)]}));return}
+  sel.innerHTML='';G.forEach(function(g){var og=document.createElement('optgroup');og.label=g;by[g].forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];og.appendChild(o)});sel.appendChild(og)});
+}
 bookSel.onchange=function(){fillLessons();fillSets();save('t_book',bookSel.value);save('t_les',lesSel.value);paint()};
 lesSel.onchange=function(){fillSets();save('t_les',lesSel.value);paint()};
 (function(){var b=load('t_book'),l=load('t_les'),k=load('t_set');if(b!==null&&BOOKS[b])bookSel.value=b;fillLessons();
