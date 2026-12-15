@@ -334,6 +334,7 @@ table.rec td.now{color:var(--blue-d)}
 .endgrid{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0}
 @media (orientation:landscape){
   .opts{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
   .opt .txt{font-size:min(110px,20vh)}
   .endgrid{flex-direction:row;gap:24px;align-items:flex-start}
   .endL,.endR{flex:1;min-width:0}
@@ -344,6 +345,10 @@ table.rec td.now{color:var(--blue-d)}
 .vis img.numpic{width:min(170px,22vh);height:min(170px,22vh)}
 .vis .en.zh{font-size:min(72px,10vh,calc(82vw / var(--n)));font-family:"Noto Sans TC","Noto Sans SC",sans-serif;white-space:nowrap}
 .opt .txt.word.fit{font-size:min(60px,calc(36vw / var(--n)))}
+@media (orientation:portrait){.opts.three .opt:last-child{grid-column:span 2}}
+.vis .en.zh.blank .gap{display:inline-block;color:transparent;border-bottom:.08em solid currentColor;border-bottom-color:#555;margin:0 .06em;line-height:1}
+.vis .en.zh.blank .gap.filled{color:#1a9b3c;border-bottom-color:#1a9b3c}
+.vis .en.sub{font-size:min(26px,4vh);font-weight:700;color:#555;flex-basis:100%;padding:0 10px 4px;font-family:inherit}
 @media (orientation:landscape){.opt .txt.word.fit{font-size:min(60px,calc(min(18vw,212px) / var(--n)))}}
 </style>
 </head>
@@ -486,7 +491,7 @@ table.rec td.now{color:var(--blue-d)}
 <div id="volBox"><button class="vb" data-v="0">🔇 0%</button><button class="vb" data-v="3">3%</button><button class="vb" data-v="5">5%</button><button class="vb" data-v="10">10%</button></div>
 
 <script>window.API_URL="https://script.google.com/macros/s/AKfycbxVDgAXj_zziPOcn5jrwMWP__LBwqI2ya7ZEIVOxAkBKo_ae8-rr_vsZ6S0ohC_ymZSRw/exec";
-(function(){var s=(new URLSearchParams(location.search).get('set')||'O4').toUpperCase();if(["B1L2-O1", "B1L2-O2", "B1L2-O3", "B1L2-O4", "B1L2-O5", "B1L2-O6", "B1L3-O1", "B1L3-O2", "B1L3-O3", "B1L3-O4", "B1L3-O5", "O1", "O2", "O3", "O4", "O5", "O6", "B2L1-O1", "B2L1-O2", "B2L2-O1", "B2L2-O2", "B2L3-O1", "B2L3-O2", "B2L4-O1", "B2L4-O2", "B2L5-O1", "B2L5-O2", "B2L6-O1", "B2L6-O2", "B2L7-O1", "B2L7-O2", "B2L8-O1", "B2L8-O2", "B2L9-O1", "B2L9-O2", "B2L10-O1", "B2L10-O2", "B7L1-O1", "B7L1-O2", "B7L1-O3", "B7L1-O4", "B7L2-O1", "B7L2-O2", "B7L2-O3", "B7L3-O1", "B7L3-O2", "B7L3-O3","B7L4-O1","B7L4-O2","B7L4-O3","B7L5-O1","B7L5-O2","B7L5-O3","B7L6-O1","B7L6-O2","B7L6-O3", "B7L7-O1", "B7L7-O2", "B7L7-O3", "B7L8-O1", "B7L8-O2", "B7L8-O3"].indexOf(s)<0)s='O4';
+(function(){var s=(new URLSearchParams(location.search).get('set')||'O4').toUpperCase();if(["B1L2-O1", "B1L2-O2", "B1L2-O3", "B1L2-O4", "B1L2-O5", "B1L2-O6", "B1L3-O1", "B1L3-O2", "B1L3-O3", "B1L3-O4", "B1L3-O5", "O1", "O2", "O3", "O4", "O5", "O6", "B2L1-O1", "B2L1-O2", "B2L2-O1", "B2L2-O2", "B2L3-O1", "B2L3-O2", "B2L4-O1", "B2L4-O2", "B2L5-O1", "B2L5-O2", "B2L6-O1", "B2L6-O2", "B2L7-O1", "B2L7-O2", "B2L8-O1", "B2L8-O2", "B2L9-O1", "B2L9-O2", "B2L10-O1", "B2L10-O2", "B2L1-O3", "B2L1-O4", "B2L2-O3", "B2L2-O4", "B2L3-O3", "B2L3-O4", "B2L4-O3", "B2L4-O4", "B2L5-O3", "B2L5-O4", "B2L6-O3", "B2L6-O4", "B2L7-O3", "B2L7-O4", "B2L8-O3", "B2L8-O4", "B2L9-O3", "B2L9-O4", "B2L10-O3", "B2L10-O4", "B7L1-O1", "B7L1-O2", "B7L1-O3", "B7L1-O4", "B7L2-O1", "B7L2-O2", "B7L2-O3", "B7L3-O1", "B7L3-O2", "B7L3-O3","B7L4-O1","B7L4-O2","B7L4-O3","B7L5-O1","B7L5-O2","B7L5-O3","B7L6-O1","B7L6-O2","B7L6-O3", "B7L7-O1", "B7L7-O2", "B7L7-O3", "B7L8-O1", "B7L8-O2", "B7L8-O3"].indexOf(s)<0)s='O4';
 document.write('<script src="sets/'+s+'.js?v=202611150101"><\/script>');})();</script>
 <script src="assets.js?v=202611150101"></script>
 <script>(function(){var G=[{"months": [], "file": "avatars_default.js"}],q=parseInt(new URLSearchParams(location.search).get('month')||'',10),mo=(q>=1&&q<=12)?q:new Date().getMonth()+1,f=null;
@@ -836,6 +841,13 @@ function next(){
     vis.classList.add('on');current._ans=CN[n-1];
     var wrongs=shuffle(NUM.split('').filter(function(c){return c!==current._ans})).slice(0,3);
     opts=shuffle(wrongs.map(function(c){return {text:c,correct:false}}).concat([{text:current._ans,correct:true}]));
+  }else if(current.kind==='blank'){ // 形近字：詞語挖空，選正確的字（選項是長得像的字）
+    var lt=labelText({label:current.q}),zh=document.createElement('div');zh.className='en zh blank';zh.style.setProperty('--n',Math.max(3,lt.length));
+    lt.split('').forEach(function(ch,i){var sp=document.createElement('span');if(ch==='＿'){sp.className='gap';sp.dataset.i=i;sp.textContent=labelText({label:current.word}).charAt(i)}else sp.textContent=ch;zh.appendChild(sp)});
+    vis.appendChild(zh);
+    if(current.en){var en2=document.createElement('div');en2.className='en sub';en2.textContent=current.en;vis.appendChild(en2)}
+    vis.classList.add('on');
+    opts=shuffle(current.opts.map(function(o){return {text:labelText(o),correct:!!o.correct}}));
   }else{
     var others=shuffle(SET.items.filter(function(x){return x!==current})).slice(0,3);
     opts=shuffle(others.map(function(o){return {img:o.img,text:o.text,label:o.label,correct:false}}).concat([{img:current.img,text:current.text,label:current.label,correct:true}]));
@@ -851,7 +863,7 @@ function next(){
       vis.classList.add('on');
     }
   }
-  var box=$('opts');box.innerHTML='';
+  var box=$('opts');box.innerHTML='';box.classList.toggle('three',opts.length===3);
   opts.forEach(function(o){var d=document.createElement('div');d.className='opt';d.appendChild(face(o));d.onclick=function(){answer(o,d)};box.appendChild(d)});
   play();
 }
@@ -860,7 +872,8 @@ function drawMath(vis,m){ // e.g. 🍎 + 🍎🍎🍎  or  🍎🍎🍎🍎🍎 
   if(m.op==='+'){for(var i=0;i<m.a;i++)vis.appendChild(pic(m.img));if(m.a+m.b>8)brk(vis);var o=document.createElement('span');o.className='op';o.textContent='+';vis.appendChild(o);for(i=0;i<m.b;i++)vis.appendChild(pic(m.img));}
   else{for(var j=0;j<m.a;j++){if(m.a>5&&j===5)brk(vis);var w=document.createElement('span');w.appendChild(pic(m.img));if(j>=m.a-m.b)w.className='gone';vis.appendChild(w)}}
 }
-function answerFace(){return current._ans?{text:current._ans}:current}
+function answerFace(){if(current.kind==='blank')return {label:current.word};return current._ans?{text:current._ans}:current}
+function fillGap(){var g=document.querySelectorAll('#vis .gap');for(var i=0;i<g.length;i++)g[i].classList.add('filled')}
 // which script each child reads: 'T' = 繁體, 'S' = 简体
 function labelText(o){if(!o.label)return '';return myScript==='T'?o.label[0]:o.label[1]}
 function face(o){
@@ -881,7 +894,7 @@ $('speak').onclick=play;
 function answer(o,el){
   if(locked||st.left<=0)return;
   if(mustPick){
-    if(o.correct){locked=true;el.classList.add('good');setTimeout(next,600)}
+    if(o.correct){locked=true;el.classList.add('good');if(current.kind==='blank'){fillGap();setTimeout(next,1100)}else setTimeout(next,600)}
     else{el.classList.add('out')}
     return;
   }
@@ -890,7 +903,7 @@ function answer(o,el){
     st.correct++;st.streak++;
     var gain=MPQ[st.mpq][0]+STK[st.stk][0]*(st.streak-1);
     st.money+=gain;tick();
-    el.classList.add('good');celebrate(el,gain);buddy('jump');
+    el.classList.add('good');celebrate(el,gain);buddy('jump');if(current.kind==='blank')fillGap();
     if(current._ansAudio){ // say the answer, e.g. 「三本書」「二號球衣」
       cash.volume=0.35;try{voice.pause();voice.src=current._ansAudio;voice.currentTime=0}catch(e){}safePlay(voice);
       var waited=false,go=function(){if(waited)return;waited=true;cash.volume=1;setTimeout(next,350)};
