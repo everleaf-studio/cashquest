@@ -342,7 +342,7 @@ table.rec td.now{color:var(--blue-d)}
 .fsbtn{right:70px;font-size:24px}
 #volBox{right:130px}
 .vis img.numpic{width:min(170px,22vh);height:min(170px,22vh)}
-.vis .en.zh{font-size:min(72px,10vh);font-family:"Noto Sans TC","Noto Sans SC",sans-serif;white-space:nowrap}
+.vis .en.zh{font-size:min(72px,10vh,calc(82vw / var(--n)));font-family:"Noto Sans TC","Noto Sans SC",sans-serif;white-space:nowrap}
 .opt .txt.word.fit{font-size:min(60px,calc(36vw / var(--n)))}
 @media (orientation:landscape){.opt .txt.word.fit{font-size:min(60px,calc(min(18vw,212px) / var(--n)))}}
 </style>
@@ -842,7 +842,7 @@ function next(){
     if(current.en){var en=document.createElement('div');en.className='en';en.textContent=current.en;vis.appendChild(en);vis.classList.add('on');}
     else if(SET.mix&&current.img&&current.label){ // 混合題型：看中文選圖 / 看圖選中文（每題都發音）
       if(Math.random()<.5){
-        var zh=document.createElement('div');zh.className='en zh';zh.textContent=labelText(current);vis.appendChild(zh);
+        var zh=document.createElement('div');zh.className='en zh';zh.textContent=labelText(current);zh.style.setProperty('--n',Math.max(3,zh.textContent.length));vis.appendChild(zh);
         opts=opts.map(function(o){return {img:o.img,correct:o.correct}});
       }else{
         var bp=pic(current.img);bp.className='numpic';vis.appendChild(bp);
