@@ -492,11 +492,11 @@ table.rec td.now{color:var(--blue-d)}
 
 <script>window.API_URL="https://script.google.com/macros/s/AKfycbxVDgAXj_zziPOcn5jrwMWP__LBwqI2ya7ZEIVOxAkBKo_ae8-rr_vsZ6S0ohC_ymZSRw/exec";
 (function(){var s=(new URLSearchParams(location.search).get('set')||'O4').toUpperCase();if(["B1L2-O1", "B1L2-O2", "B1L2-O3", "B1L2-O4", "B1L2-O5", "B1L2-O6", "B1L3-O1", "B1L3-O2", "B1L3-O3", "B1L3-O4", "B1L3-O5", "O1", "O2", "O3", "O4", "O5", "O6", "B2L1-O1", "B2L1-O2", "B2L2-O1", "B2L2-O2", "B2L3-O1", "B2L3-O2", "B2L4-O1", "B2L4-O2", "B2L5-O1", "B2L5-O2", "B2L6-O1", "B2L6-O2", "B2L7-O1", "B2L7-O2", "B2L8-O1", "B2L8-O2", "B2L9-O1", "B2L9-O2", "B2L10-O1", "B2L10-O2", "B2L1-O3", "B2L1-O4", "B2L2-O3", "B2L2-O4", "B2L3-O3", "B2L3-O4", "B2L4-O3", "B2L4-O4", "B2L5-O3", "B2L5-O4", "B2L6-O3", "B2L6-O4", "B2L7-O3", "B2L7-O4", "B2L8-O3", "B2L8-O4", "B2L9-O3", "B2L9-O4", "B2L10-O3", "B2L10-O4", "B7L1-O1", "B7L1-O2", "B7L1-O3", "B7L1-O4", "B7L2-O1", "B7L2-O2", "B7L2-O3", "B7L3-O1", "B7L3-O2", "B7L3-O3","B7L4-O1","B7L4-O2","B7L4-O3","B7L5-O1","B7L5-O2","B7L5-O3","B7L6-O1","B7L6-O2","B7L6-O3", "B7L7-O1", "B7L7-O2", "B7L7-O3", "B7L8-O1", "B7L8-O2", "B7L8-O3"].indexOf(s)<0)s='O4';
-document.write('<script src="sets/'+s+'.js?v=202611150101"><\/script>');})();</script>
-<script src="assets.js?v=202611150101"></script>
+document.write('<script src="sets/'+s+'.js?v=202612191420"><\/script>');})();</script>
+<script src="assets.js?v=202612191420"></script>
 <script>(function(){var G=[{"months": [], "file": "avatars_default.js"}],q=parseInt(new URLSearchParams(location.search).get('month')||'',10),mo=(q>=1&&q<=12)?q:new Date().getMonth()+1,f=null;
 G.forEach(function(g){if(g.months.indexOf(mo)>=0)f=f||g.file});if(!f)G.forEach(function(g){if(!g.months.length)f=f||g.file});f=f||G[0].file;
-document.write('<script src="'+f+'?v=202611150101"><\/script>');})();</script>
+document.write('<script src="'+f+'?v=202612191420"><\/script>');})();</script>
 
 <script>
 (function(){
@@ -851,7 +851,8 @@ function next(){
   }else{
     var others=shuffle(SET.items.filter(function(x){return x!==current})).slice(0,3);
     opts=shuffle(others.map(function(o){return {img:o.img,text:o.text,label:o.label,correct:false}}).concat([{img:current.img,text:current.text,label:current.label,correct:true}]));
-    if(current.en){var en=document.createElement('div');en.className='en';en.textContent=current.en;vis.appendChild(en);vis.classList.add('on');}
+    if(current.qimg){var qp=pic(current.qimg);qp.className='numpic';vis.appendChild(qp);vis.classList.add('on');} // 題目加圖（例如生字的看圖識字），選項還是字
+    else if(current.en){var en=document.createElement('div');en.className='en';en.textContent=current.en;vis.appendChild(en);vis.classList.add('on');}
     else if(SET.mix&&current.img&&current.label){ // 混合題型：看中文選圖 / 看圖選中文（每題都發音）
       if(Math.random()<.5){
         var zh=document.createElement('div');zh.className='en zh';zh.textContent=labelText(current);zh.style.setProperty('--n',Math.max(3,zh.textContent.length));vis.appendChild(zh);
